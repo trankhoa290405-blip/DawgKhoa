@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salehub Fashion - Responsive</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* RESET & BASE */
+        /* ===== BASE ===== */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* TOP */
+        .top-bar {
+            border-bottom: 1px solid #ddd;
+            padding: 25px 0 10px;
+            background: #fff;
+        }
+
+        .top-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons i {
+            margin-right: 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* LOGO + line xuyên ngang */
+        .logo-center {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .line {
+            height: 1px;
+            background: #ddd;
+            flex: 1;
+        }
+
+        .logo-box {
+            padding: 0 45px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .logo-box h2 {
+            font-size: 56px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-box small {
+            letter-spacing: 3px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* right icons */
+        .desktop-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .desktop-icons i {
+            font-size: 24px;
+            margin: 0 18px;
+        }
+
+        .divider {
+            height: 28px;
+            width: 1px;
+            background: #ddd;
+        }
+
+        .cart-wrap {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            right: -10px;
+            top: -8px;
+            background: #d8be5a;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* MENU */
+        .main-menu {
+            padding: 25px 0;
+        }
+
+        .menu-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-left a,
+        .menu-right a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            margin-right: 35px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 26px;
+        }
+
+        .mobile-search {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 30px;
+        }
+
+        .mobile-search input {
+            border: none;
+            outline: none;
+            width: 120px;
+        }
+
+        .mobile-search i {
+            margin-left: 10px;
+        }
+
+        .mobile-nav {
+            background: #fff;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 12px 0;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+        }
+
+
+        /* responsive */
+        @media(max-width:768px) {
+
+            .top-bar {
+                padding: 12px 15px;
+            }
+
+            .top-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                gap: 12px;
+            }
+
+            /* Ẩn desktop */
+            .social-icons,
+            .line,
+            .desktop-icons,
+            .main-menu {
+                display: none !important;
+            }
+
+            /* SALEHUB bên trái */
+            .logo-center {
+                order: 1;
+                margin: 0;
+                flex: none;
+            }
+
+            .logo-box {
+                padding: 0;
+            }
+
+            .logo-box h2 {
+                font-size: 28px;
+                margin: 0;
+            }
+
+            .logo-box small {
+                display: none;
+            }
+
+            /* SEARCH ở giữa */
+            .header-icons {
+                order: 2;
+                flex: 1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .mobile-search {
+                display: flex;
+                align-items: center;
+                border: 1px solid #ddd;
+                border-radius: 30px;
+                padding: 6px 12px;
+                width: 160px;
+                background: #fff;
+            }
+
+            .mobile-search input {
+                border: none;
+                outline: none;
+                width: 100px;
+                font-size: 13px;
+            }
+
+            .mobile-search i {
+                margin-left: 8px;
+                font-size: 14px;
+            }
+
+            /* MENU ngoài cùng bên phải */
+            .mobile-menu-btn {
+                order: 3;
+                background: none;
+                border: none;
+                font-size: 24px;
+                padding: 0;
+                margin-left: 8px;
+            }
+
+        }
+
+        /* ===== HERO ===== */
+        .img-small {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+        }
+
+        /* ===== BACKPACK ===== */
+        .backpack-section {
+            background: #efefef;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn-custom {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background: black;
+            color: white;
+        }
+
+        /* ===== PRODUCT ===== */
+        .product-tabs .nav-link {
+            border: none;
+            color: #888;
+            font-weight: 600;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        .product-tabs .nav-link.active {
+            color: #000;
+            background: none;
+        }
+
+        .product-tabs .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: #000;
+        }
+
+        /* ===== DENIM ===== */
+        .denim-banner {
+            background: url('public/images/img-6_73391dcc-a4aa-4157-9ed4-afde245916b7_2048x.webp') center/cover;
+            padding: 100px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        /* ===== INSTAGRAM ===== */
+        .img-box {
+            aspect-ratio: 1/1;
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+
+            /* TOP */
+            .logo {
+                position: static;
+                transform: none;
+                margin-top: 10px;
+            }
+
+            .social-icons {
+                display: none !important;
+            }
+
+            .icons {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            @media (max-width: 768px) {
+
+                .top-bar {
+                    padding: 10px;
+                    background: #fff;
+                }
+
+                .search-box {
+                    background: #f1f1f1;
+                    border-radius: 25px;
+                    padding: 5px 10px;
+                }
+
+                .search-box input {
+                    border: none;
+                    background: transparent;
+                    outline: none;
+                    font-size: 14px;
+                }
+
+                .search-box i {
+                    color: #666;
+                }
+            }
+
+            /* MENU */
+            .navbar-custom .container {
+                overflow-x: auto;
+                white-space: nowrap;
+                justify-content: flex-start !important;
+            }
+
+            /* HERO */
+            .img-small {
+                width: 70px;
+            }
+
+            /* BACKPACK */
+            .center-text {
+                position: static;
+                transform: none;
+                padding: 30px 15px;
+            }
+
+            .backpack-section .row {
+                flex-direction: column;
+            }
+
+            /* DENIM */
+            .denim-banner {
+                padding: 60px 15px;
+            }
+
+            .denim-banner h1 {
+                font-size: 1.5rem;
+            }
+
+            /* FOOTER */
+            footer .row {
+                text-align: center;
+            }
+
+            footer .input-group {
+                flex-direction: column;
+            }
+
+            footer input {
+                margin-bottom: 10px;
+            }
+
+            /* BOTTOM */
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            img[alt="visa"] {
+                max-width: 200px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="top-bar">
+        <div class="container-fluid top-wrap">
+
+
+            <button class="mobile-menu-btn d-md-none" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                <i class="fa fa-bars"></i>
+            </button>
+
+
+            <div class="social-icons d-none d-md-flex">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-pinterest-p"></i>
+                <i class="fab fa-vimeo-v"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+
+            <div class="logo-center">
+                <div class="line d-none d-md-block"></div>
+
+                <div class="logo-box">
+                    <h2>Salehub</h2>
+                    <small>ELITE FASHION STORE</small>
+                </div>
+
+                <div class="line d-none d-md-block"></div>
+            </div>
+
+
+            <div class="header-icons">
+
+                <div class="mobile-search d-md-none">
+                    <input type="text" placeholder="Search...">
+                    <i class="fa fa-search"></i>
+                </div>
+
+                <div class="desktop-icons d-none d-md-flex">
+                    <i class="fa fa-search"></i>
+
+                    <span class="divider"></span>
+
+                    <i class="fa fa-user"></i>
+
+                    <span class="divider"></span>
+
+                    <div class="cart-wrap">
+                        <i class="fa fa-shopping-bag"></i>
+                        <span class="cart-badge">0</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <nav class="main-menu d-none d-md-block">
+        <div class="container-fluid menu-wrap">
+
+            <div class="menu-left">
+                <a href="#">HOME</a>
+                <a href="#">PAGES</a>
+                <a href="#">WOMEN</a>
+                <a href="#">MEN</a>
+                <a href="#">BLOG</a>
+            </div>
+
+            <div class="menu-right">
+                <a href="#">CONTACT US</a>
+                <a href="#">ABOUT US</a>
+                <a href="#">SERVICES</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <div class="collapse mobile-nav" id="mobileMenu">
+        <a href="#">HOME</a>
+        <a href="#">PAGES</a>
+        <a href="#">WOMEN</a>
+        <a href="#">MEN</a>
+        <a href="#">BLOG</a>
+        <a href="#">CONTACT US</a>
+        <a href="#">ABOUT US</a>
+        <a href="#">SERVICES</a>
+    </div>
+    </div>
+
+    <section class="container-fluid p-0">
+        <div class="row g-0">
+
+
+            <div class="col-12 col-md-4">
+                <div class="position-relative">
+                    <img src="public/images/img-1_7dd86fb4-81ac-4752-840a-f799986aa590_1080x.jpg" class="w-100">
+
+                    <img src="public/images/buy-now_hover.png" class="img-small">
+                </div>
+            </div>
+
+
+            <div class="col-12 text-center py-4 d-md-none">
+                <h6 class="fw-bold">30 Days Return</h6>
+                <p class="text-muted small">Simply return within 30 days</p>
+            </div>
+
+
+            <div class="col-12 col-md-4">
+                <div class="position-relative">
+                    <img src="public/images/img-2_9c6b0dde-b59b-44ae-812c-0f74862db5dc_1080x.jpg" class="w-100">
+                    <img src="public/images/buy-now_hover.png" class="img-small">
+                </div>
+            </div>
+
+
+
+            <div class="col-12 text-center py-4 d-md-none">
+                <h6 class="fw-bold">Free Delivery</h6>
+                <p class="text-muted small">On orders over $200</p>
+            </div>
+
+            <!-- ẢNH 3 -->
+            <div class="col-12 col-md-4">
+                <div class="position-relative">
+                    <img src="public/images/img-3_d0d56b80-3fd9-4b23-86d5-8d644d12f701_1080x.jpg" class="w-100">
+                    <img src="public/images/buy-now_hover.png" class="img-small">
+                </div>
+            </div>
+
+            <div class="col-12 text-center py-4 d-md-none">
+                <h6 class="fw-bold">Support 24/7</h6>
+                <p class="text-muted small">Contact anytime</p>
+            </div>
+
+        </div>
+
+        <div class="container py-5 d-none d-md-block">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <h6 class="fw-bold">30 Days Return</h6>
+                    <p class="text-muted small">Simply return within 30 days</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Free Delivery</h6>
+                    <p class="text-muted small">On orders over $200</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Support 24/7</h6>
+                    <p class="text-muted small">Contact anytime</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="backpack-section">
+        <div class="container-fluid p-0">
+            <div class="row g-0 position-relative">
+                <div class="col-md-6">
+                    <img src="public/images/img-4_fe303373-37aa-43ea-9bc2-3645ed8122c4_1512x.webp" class="w-100">
+                </div>
+                <div class="col-md-6">
+                    <img src="public/images/img-5_bde7cdca-520a-4a79-9e32-ec29567c9fa6_1512x.webp" class="w-100">
+                </div>
+                <div class="center-text">
+                    <h3 class="fw-bold">BACKPACKS FOR BACK TO SCHOOL</h3>
+                    <p class="text-muted">Now in New Colors</p>
+                    <div class="mt-3">
+                        <button class="btn btn-custom me-2">FOR HER</button>
+                        <button class="btn btn-custom">FOR HIM</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="container py-5">
+
+        <ul class="nav justify-content-center product-tabs mb-4">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">New Arrivals</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">Best Sellers</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">On Sale</a>
+            </li>
+        </ul>
+
+
+
+        <div class="row g-3 d-none d-md-flex">
+
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/1_b5ddc236-576a-4f61-9439-8ccc8f44d2c4_720x.jpg">
+                    <p>High collar quilted jacket</p>
+                    <div class="text-warning">★★★★★</div>
+                    <b>$132.00</b>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/1_4b80156e-4a28-40af-a292-dc465bf35b1a_720x.jpg">
+                    <p>Blended wool coat</p>
+                    <div>☆☆☆☆☆</div>
+                    <b>$156.00</b>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="product-card">
+                    <img src="public/images/1_35559729-bb4f-477a-afbb-d695451b9719_540x.jpg">
+                    <p>Eco Aware cotton top</p>
+                    <div class="text-warning">★★★★★</div>
+                    <b>$39.00</b>
+                </div>
+            </div>
+
+        </div>
+
+
+
+        <div class="d-md-none">
+
+            <div id="mobileProducts" class="row g-3">
+
+                <div class="col-6 slide-item set1">
+                    <div class="product-card">
+                        <img src="public/images/1_b5ddc236-576a-4f61-9439-8ccc8f44d2c4_720x.jpg">
+                        <p>High collar quilted jacket</p>
+                        <b>$132</b>
+                    </div>
+                </div>
+
+                <div class="col-6 slide-item set1">
+                    <div class="product-card">
+                        <img src="public/images/1_4b80156e-4a28-40af-a292-dc465bf35b1a_720x.jpg">
+                        <p>Blended wool coat</p>
+                        <b>$156</b>
+                    </div>
+                </div>
+
+
+                <div class="col-6 slide-item set2 d-none">
+                    <div class="product-card">
+                        <img src="public/images/1_4b80156e-4a28-40af-a292-dc465bf35b1a_720x.jpg">
+                        <p>Blended wool coat</p>
+                        <b>$156</b>
+                    </div>
+                </div>
+
+                <div class="col-6 slide-item set2 d-none">
+                    <div class="product-card">
+                        <img src="public/images/1_35559729-bb4f-477a-afbb-d695451b9719_540x.jpg">
+                        <p>Eco Aware cotton top</p>
+                        <b>$39</b>
+                    </div>
+                </div>
+ 
+            </div>
+
+
+            <div class="text-center mt-3">
+                <button class="btn btn-outline-dark" onclick="nextProducts()">
+                    Next →
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="denim-banner">
+        <div class="container">
+            <h1 class="fw-bold">DENIM COLLECTION</h1>
+            <p class="mx-auto" style="max-width: 700px;">
+                Discover SaleHub denim collection, with mom fit, skinny, high-rise styles.
+            </p>
+            <div class="mt-4">
+                <a href="#" class="btn btn-light fw-bold me-2 mb-2">SHOP BEST SELLERS</a>
+                <a href="#" class="btn btn-light fw-bold mb-2">SHOP NEW ARRIVALS</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="container py-5">
+        <h4 class="text-center mb-5">SUMMER TRENDING</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/1_bc70b428-ba01-434a-87f7-7fc276929722_540x.jpg">
+                    <p class="product-name">Basic Long Sleeve</p>
+                    <div class="stars">★★★★★</div>
+                    <b class="price">$47</b>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/1_35559729-bb4f-477a-afbb-d695451b9719_540x.jpg">
+                    <p class="product-name">Elegant Suit</p>
+                    <div class="stars">★★★★★</div>
+                    <b class="price">$199</b>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/5_225b97d3-5005-45cf-b46e-3d7d6ea50d47_720x.jpg">
+                    <p class="product-name">Denim Jacket</p>
+                    <div class="stars">★★★★★</div>
+                    <b class="price">$89</b>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="product-card">
+                    <img src="public/images/1_b5ddc236-576a-4f61-9439-8ccc8f44d2c4_720x.jpg">
+                    <p class="product-name">Military Jacket</p>
+                    <div class="stars">★★★★★</div>
+                    <b class="price">$120</b>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <br>
+
+
+    <!-- INSTAGRAM -->
+    <section class="container py-5">
+        <div class="container-fluid h-100">
+            <div class="row h-100">
+                <div class="col d-flex justify-content-center align-items-center text-center">
+
+                    <div class="promo">
+                        <h4 class="fw-bold mb-3">LET’S BE FRIENDS</h4>
+
+                        <p class="ext-muted small">Follow us: @salehub</p>
+                        <p class="ext-muted small">Share your style: #salehubstyle</p>
+                        <p class="ext-muted small">Share your pup’s style: #salehub</p> <br>
+
+                        <p class="text-muted small">
+                            We obsessively watch those hashtags - share a pic and you might be featured :)
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row g-3">
+
+
+            <div class="col-6 col-md-3">
+                <div class="img-box">
+                    <img src="public/images/lb-1_88ecbdcc-c1c6-47af-9cb5-1f21ebae7c4c_720x.png" class="img-fluid">
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3">
+                <div class="img-box">
+                    <img src="public/images/blog-2_900x.png" class="img-fluid">
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3 d-none d-md-block">
+                <div class="img-box">
+                    <img src="public/images/lb-4_d1d516ae-775a-453a-a97b-84c9e80f69cd_720x.png" class="img-fluid">
+                </div>
+            </div>
+
+
+            <div class="col-6 col-md-3 d-none d-md-block">
+                <div class="img-box">
+                    <img src="public/images/lb-5_fbd8fa3f-d8a8-4ef1-a023-c348c802ad38_720x.png" class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <footer class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- LEFT: NEWSLETTER -->
+                <div class="col-lg-5 mb-4">
+                    <h6 class="fw-bold">NEWSLETTER</h6>
+                    <p class="text-muted">
+                        Receive our weekly newsletter. For dietary content, fashion insider and the best offers.
+                    </p>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-12 col-md">
+                            <input type="email" class="form-control" placeholder="Email address">
+                        </div>
+                        <div class="col-12 col-md-auto">
+                            <button class="btn btn-dark w-100">Join</button>
+                        </div>
+                    </div>
+
+                    <p class="mb-1">We’re available by phone <b>+123-456-789</b></p>
+                    <p class="mb-1">info@example.com</p>
+                    <p class="text-muted mb-3">Monday till Friday 10 to 6 EST</p>
+
+                    <p class="fw-bold">GET MORE RESERVED ON:</p>
+                    <div>
+                        <i class="fab fa-facebook-f me-3"></i>
+                        <i class="fab fa-twitter me-3"></i>
+                        <i class="fab fa-pinterest me-3"></i>
+                        <i class="fab fa-vimeo-v me-3"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+
+                <!-- RIGHT: 2x2 GRID -->
+                <div class="col-lg-7">
+                    <div class="row">
+
+                        <div class="col-6 mb-4">
+                            <h6 class="fw-bold">ABOUT US</h6>
+                            <ul class="list-unstyled">
+                                <li>About Us</li>
+                                <li>Contact us</li>
+                                <li>Factories</li>
+                                <li>Careers</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 mb-4">
+                            <h6 class="fw-bold">MY ACCOUNT</h6>
+                            <ul class="list-unstyled">
+                                <li>Login</li>
+                                <li>Register</li>
+                                <li>My Wishlist</li>
+                                <li>Check Out</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 mb-4">
+                            <h6 class="fw-bold">ORDERS AND RETURNS</h6>
+                            <ul class="list-unstyled">
+                                <li>Help and advice</li>
+                                <li>Shipping & Returns</li>
+                                <li>Terms and conditions</li>
+                                <li>Refund Policy</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 mb-4">
+                            <h6 class="fw-bold">OUR PRODUCT</h6>
+                            <ul class="list-unstyled">
+                                <li>Best Sellers</li>
+                                <li>New Arrivals</li>
+                                <li>For Him</li>
+                                <li>For Her</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+        <!-- Left -->
+        <p class="mb-0">Copyright © 2021 Vinovathemes.</p>
+
+        <!-- Payment (Visa, PayPal...) -->
+        <div class="d-flex align-items-center">
+            <img src="public/images/paypal_240x.png" alt="visa" width="500" class="me-2">
+
+        </div>
+
+        <!-- Currency -->
+        <div class="d-flex align-items-center">
+            <span class="me-2">Choose Currency :</span>
+
+
+            <b>USD</b>
+            <span class="ms-1">⌄</span>
+        </div>
+
+    </div>
+    </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

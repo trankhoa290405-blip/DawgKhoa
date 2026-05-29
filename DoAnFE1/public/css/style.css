@@ -1,0 +1,297 @@
+ody {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* TOP BAR */
+.topbar {
+    background: #f3f3f3;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.topbar i {
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+/* HEADER CENTER */
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.logo-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: gray;
+}
+
+.header-icons i {
+    margin-left: 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* NAVBAR */
+.navbar-custom {
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar-custom .nav-link {
+    font-weight: 500;
+    margin-right: 20px;
+}
+
+/* HERO */
+.hero img {
+    width: 100%;
+}
+
+.hero-item {
+    position: relative;
+}
+
+.hero-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* SECTION */
+.section-title {
+    text-align: center;
+    margin: 50px 0 30px;
+    font-weight: bold;
+}
+
+.product-card img {
+    width: 100%;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* BANNER */
+.banner {
+    background: #eee;
+    padding: 50px 0;
+    text-align: center;
+}
+
+/* FOOTER */
+.footer {
+    background: #f3f3f3;
+    padding: 40px 0;
+    font-size: 14px;
+}
+.backpack-advanced {
+    position: relative;
+}
+
+.backpack-advanced img {
+    height: 450px;
+    object-fit: cover;
+}
+
+/* TEXT ĐÈ GIỮA */
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.overlay-text h4 {
+    font-weight: bold;
+}
+.hero-item {
+    height: 600px;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    z-index: 10;
+}
+
+/* Chỉnh nút vuông vức giống bản demo */
+.btn {
+    letter-spacing: 1px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 2px;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+    .hero-item {
+        height: 400px;
+    }
+}
+/* Instagram Grid height */
+.instagram-item {
+    height: 350px;
+}
+
+/* Footer Background - Màu kem nhạt giống demo */
+.footer-bg {
+    background-color: #f9f7f2;
+}
+
+/* Footer Links Styling */
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: #666;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #000;
+}
+
+/* Custom cho input newsletter */
+.footer-bg .form-control:focus {
+    box-shadow: none;
+    border-color: #000;
+}
+
+/* Tiêu đề Footer */
+footer h6 {
+    font-size: 14px;
+    letter-spacing: 2px;
+}/* Tên sản phẩm */
+.product-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+/* Giá sản phẩm */
+.product-price {
+    font-size: 0.9rem;
+    color: #000;
+}
+
+/* Sao đánh giá */
+.rating i {
+    font-size: 10px;
+    margin-right: -2px;
+}
+
+/* Các vòng tròn màu (Color Swatches) */
+.swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    box-shadow: inset 0 0 2px rgba(0,0,0,0.1);
+}
+
+/* Hiệu ứng khi di chuột vào ảnh sản phẩm */
+.product-img-container {
+    overflow: hidden;
+    background-color: #f8f8f8;
+}
+
+.product-img-container img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05); /* Phóng to nhẹ khi hover */
+}
+.denim-banner-container {
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.denim-hero-section {
+    /* 1. THÊM ẢNH NỀN CỦA BẠN VÀO ĐÂY */
+    background-image: url('/public/images/img-6_73391dcc-a4aa-4157-9ed4-afde245916b7_2048x.webp');
+    
+    /* 2. CĂN CHỈNH ẢNH PHỦ KÍN KHUNG */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* 3. THIẾT LẬP CHIỀU CAO VÀ CĂN GIỮA NỘI DUNG */
+    height: 600px; /* Tăng chiều cao để thấy rõ mẫu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+/* Khối nội dung nằm đè lên ảnh */
+.denim-overlay-content {
+    max-width: 800px; /* Giới hạn độ rộng để nội dung không bị tràn sát người mẫu */
+    z-index: 2;
+}
+
+/* Định dạng tiêu đề cực đậm giống ảnh mẫu */
+.denim-main-title {
+    font-size: 3rem;
+    font-weight: 900 !important; /* Độ đậm tối đa */
+    letter-spacing: 2px;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* Định dạng đoạn văn mô tả */
+.denim-sub-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    max-width: 600px;
+    margin: 0 auto 35px auto;
+}
+
+/* Nút bấm trắng tinh, chữ đen, vuông vức */
+.btn-denim-action {
+    background-color: #ffffff;
+    color: #000;
+    border: none;
+    border-radius: 0; /* Xóa bo góc */
+    padding: 14px 35px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Đổ bóng cực nhẹ cho nút */
+}
+
+.btn-denim-action:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translateY(-2px); /* Hiệu ứng nổi lên khi di chuột */
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .denim-main-title {
+        font-size: 2rem;
+    }
+    .denim-hero-section {
+        height: 450px;
+    }
+    .btn-denim-action {
+        padding: 10px 20px;
+        font-size: 11px;
+    }
+}
